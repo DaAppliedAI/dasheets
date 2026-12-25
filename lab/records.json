@@ -1,1 +1,78 @@
-[]
+[
+  {
+    "schema": "da-lab/1",
+    "kind": "capability",
+    "id": "recalculate-dependent-totals",
+    "title": "Recalculate totals after a quantity changes",
+    "summary": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3).",
+    "credit": "Aly Dawlad · Da Applied AI Lab",
+    "revision": 1,
+    "actor": "A garden organiser",
+    "input": "Open Plant inventory. Three daisies at 5 each and four roses at 8 each make seven plants. The cost in E4 is 47.",
+    "output": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3).",
+    "check": "Open Plant inventory. Three daisies at 5 each and four roses at 8 each make seven plants. The cost in E4 is 47. Select B2, the number beside Daisy. In the formula bar, replace 3 with 6 and press Enter. Leave the unit costs and the Rose row alone. Select B4. Its formula is =SUM(B2:B3) and the result is 10. E2 now shows 30 and E4 shows 62. Reload and check both totals again.",
+    "limits": "This example covers multiplication and SUM in a single browser workbook. It does not establish compatibility with every spreadsheet function or file format.",
+    "links": [
+      "dasheets"
+    ]
+  },
+  {
+    "schema": "da-lab/1",
+    "kind": "capability",
+    "id": "inspect-a-cell-formula",
+    "title": "Inspect the formula behind a result",
+    "summary": "The formula bar shows =SUM(B2:B3) while the grid shows a number.",
+    "credit": "Aly Dawlad · Da Applied AI Lab",
+    "revision": 1,
+    "actor": "A garden organiser",
+    "input": "Select the total in cell B4.",
+    "output": "The formula bar shows =SUM(B2:B3) while the grid shows a number.",
+    "check": "Click B4. Compare the expression with its two inputs, then change B2 and inspect the expression again.",
+    "limits": "A cell containing a fixed value has no formula to display.",
+    "links": [
+      "dasheets"
+    ]
+  },
+  {
+    "schema": "da-lab/1",
+    "kind": "capability",
+    "id": "reopen-local-edit",
+    "title": "Reopen a saved edit",
+    "summary": "A person changes one part of a file and finds the same change after reloading it.",
+    "credit": "Aly Dawlad · Da Applied AI Lab",
+    "revision": 1,
+    "actor": "A person editing a local sample",
+    "input": "One editable sample, a known value, a working browser storage area and a second value to save.",
+    "output": "The same file opens with the changed value and the other sample content intact.",
+    "check": "Record the file ID, update one value and finish editing. Reload from the same origin and profile. Compare the ID, edited value and a neighbouring value. Repeat on a fresh profile and verify that the original sample opens.",
+    "limits": "A different browser profile or origin has its own storage. Removing the site data discards the local copy. No remote synchronisation is implied.",
+    "links": [
+      "daslides",
+      "dadocs",
+      "dasheets"
+    ]
+  },
+  {
+    "schema": "da-lab/1",
+    "kind": "artifact",
+    "id": "dasheets",
+    "title": "DaSheets developer edition",
+    "summary": "DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.",
+    "credit": "Aly Dawlad · Da Applied AI Lab",
+    "revision": 1,
+    "version": "0.1.0-dev.1",
+    "source": "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1",
+    "repository": "https://github.com/DaAppliedAI/dasheets",
+    "commit": "ee9fd3d9da600633a816148e23763dc70364f5af",
+    "path": "apps/dasheets/main.tsx",
+    "licence": "MIT. Third-party font, icon and dependency notices travel with the build.",
+    "capabilities": [
+      "recalculate-dependent-totals",
+      "inspect-a-cell-formula",
+      "reopen-local-edit"
+    ],
+    "use": "Build the tagged source using Node 24 and the instructions in README.md. Open Plant inventory. Three daisies at 5 each and four roses at 8 each make seven plants. The cost in E4 is 47. Select B2, the number beside Daisy. In the formula bar, replace 3 with 6 and press Enter. Leave the unit costs and the Rose row alone.",
+    "limits": "Open the same URL in a fresh profile. The counts revert to the synthetic fixture in that profile. Return to the original profile to recover the revised order. This source edition targets desktop browsers. Da Environment installation and native macOS distribution are untested.",
+    "evidence": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3). Tested on a synthetic fixture in Chromium on macOS. See docs/capability.md at this version for the procedure and expected failure."
+  }
+]
