@@ -59,11 +59,11 @@
     "title": "DaSheets developer edition",
     "summary": "DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.",
     "credit": "Aly Dawlad · Da Applied AI Lab",
-    "revision": 1,
-    "version": "0.1.0-dev.1",
-    "source": "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1",
+    "revision": 2,
+    "version": "0.1.0",
+    "source": "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0",
     "repository": "https://github.com/DaAppliedAI/dasheets",
-    "commit": "ee9fd3d9da600633a816148e23763dc70364f5af",
+    "commit": "e48fd59ebf1d65eb4c58eaf2dbaf174787aeb915",
     "path": "apps/dasheets/main.tsx",
     "licence": "MIT. Third-party font, icon and dependency notices travel with the build.",
     "capabilities": [
@@ -73,6 +73,9 @@
     ],
     "use": "Build the tagged source using Node 24 and the instructions in README.md. Open Plant inventory. Three daisies at 5 each and four roses at 8 each make seven plants. The cost in E4 is 47. Select B2, the number beside Daisy. In the formula bar, replace 3 with 6 and press Enter. Leave the unit costs and the Rose row alone.",
     "limits": "Open the same URL in a fresh profile. The counts revert to the synthetic fixture in that profile. Return to the original profile to recover the revised order. This source edition targets desktop browsers. Da Environment installation and native macOS distribution are untested.",
-    "evidence": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3). Tested on a synthetic fixture in Chromium on macOS. See docs/capability.md at this version for the procedure and expected failure."
+    "evidence": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3). Tested on a synthetic fixture in Chromium on macOS. See docs/capability.md at this version for the procedure and expected failure.",
+    "prior": "https://github.com/DaAppliedAI/dasheets/blob/972fa09132053161b83d6f42af0cbd28226e866e/lab/records.json",
+    "change": "First regular developer source release with new preview artwork and citation metadata. The browser example is unchanged.",
+    "published": "2026-12-25"
   }
 ]
