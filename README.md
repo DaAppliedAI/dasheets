@@ -1,4 +1,6 @@
-![DaSheets — The plant inventory grid with six daisies, four roses, a count of ten and a total cost of 62.](lab/media/banner.png)
+![DaSheets · Research preview. The spring market budget shows formula inputs, totals and a comparison chart.](lab/media/banner.png)
+
+*The developer build recalculates workbook formulas locally. The dashboard and agent panel are design references.*
 
 # DaSheets
 
