@@ -7,7 +7,9 @@ authors:
     family-names: "Dawlad"
     affiliation: "Da Applied AI Lab"
     website: "https://github.com/alydawlad"
-version: "0.1.0-dev.1"
+version: "0.1.0"
 repository-code: "https://github.com/DaAppliedAI/dasheets"
 license: MIT
-url: "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1"
+url: "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0"
+date-released: 2026-12-25
+abstract: "DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost."

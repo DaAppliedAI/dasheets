@@ -1,4 +1,4 @@
-# DaSheets 0.1.0-dev.1
+# DaSheets 0.1.0
 
 DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.
 

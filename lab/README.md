@@ -10,7 +10,7 @@ Run the following from a clean checkout of the tag with full history.
 node --test lab/check.test.mjs
 node lab/check.mjs --example
 node lab/check.mjs
-node lab/check.mjs --release DaAppliedAI/dasheets v0.1.0-dev.1
+node lab/check.mjs --release DaAppliedAI/dasheets v0.1.0
 ~~~
 
 The release manifest points to an earlier source commit and its tracked entry file. The next source change requires a new pin and a subsequent manifest commit. Keep all capability definitions in the release array.

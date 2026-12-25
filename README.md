@@ -1,14 +1,14 @@
-![DaSheets · Research preview. The spring market budget shows formula inputs, totals and a comparison chart.](lab/media/banner.png)
+![DaSheets · Research preview. A comparison chart rises above the Spring Market budget and shows planned and actual costs.](lab/media/banner.png)
 
-*The developer build recalculates workbook formulas locally. The dashboard and agent panel are design references.*
+*Recalculate workbook formulas locally. The agent dashboard in the poster illustrates the design.*
 
 # DaSheets
 
 DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.
 
-[Source version 0.1.0-dev.1](https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1) · [Capabilities](docs/capability.md) · [Lab records](lab/records.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[Source version 0.1.0](https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0) · [Capabilities](docs/capability.md) · [Lab records](lab/records.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-[Application checks](https://github.com/DaAppliedAI/dasheets/actions/workflows/app-check.yml) · [Lab preflight](https://github.com/DaAppliedAI/dasheets/actions/workflows/lab-check.yml) · [Checksums](https://github.com/DaAppliedAI/dasheets/releases/download/v0.1.0-dev.1/SHA256SUMS) · [Posters](lab/media/)
+[Application checks](https://github.com/DaAppliedAI/dasheets/actions/workflows/app-check.yml) · [Lab preflight](https://github.com/DaAppliedAI/dasheets/actions/workflows/lab-check.yml) · [Checksums](https://github.com/DaAppliedAI/dasheets/releases/download/v0.1.0/SHA256SUMS) · [Posters](lab/media/)
 
 ## Build locally
 

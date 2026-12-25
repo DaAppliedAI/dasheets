@@ -1,6 +1,6 @@
 # DaSheets capability checks
 
-**Objective.** Check the cost of three more daisies. Check the result with a synthetic fixture and repeat it after reloading. This is an implementation check for 0.1.0-dev.1. It makes no claim about user outcomes.
+**Objective.** Check the cost of three more daisies. Check the result with a synthetic fixture and repeat it after reloading. This is an implementation check for 0.1.0. It makes no claim about user outcomes.
 
 ## Recalculate totals after a quantity changes
 

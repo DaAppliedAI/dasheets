@@ -1,6 +1,6 @@
 {
   "name": "dasheets",
-  "version": "0.1.0-dev.1",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",

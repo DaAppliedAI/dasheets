@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-dev.1",
+  "version": "0.1.0",
   "format": "sha256 of sorted relative path + space + file sha256 + LF per package, raw file sha256 for browser-host",
   "packages": {
     "document-contract": "85af87f8f095e56198125a9943e69e1d9bb4977f67a162b25e09e604f84cb913",
