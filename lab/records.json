@@ -59,7 +59,7 @@
     "title": "DaSheets developer edition",
     "summary": "DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.",
     "credit": "Aly Dawlad · Da Applied AI Lab",
-    "revision": 2,
+    "revision": 3,
     "version": "0.1.0",
     "source": "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0",
     "repository": "https://github.com/DaAppliedAI/dasheets",
@@ -74,8 +74,11 @@
     "use": "Build the tagged source using Node 24 and the instructions in README.md. Open Plant inventory. Three daisies at 5 each and four roses at 8 each make seven plants. The cost in E4 is 47. Select B2, the number beside Daisy. In the formula bar, replace 3 with 6 and press Enter. Leave the unit costs and the Rose row alone.",
     "limits": "Open the same URL in a fresh profile. The counts revert to the synthetic fixture in that profile. Return to the original profile to recover the revised order. This source edition targets desktop browsers. Da Environment installation and native macOS distribution are untested.",
     "evidence": "Changing B2 from 3 to 6 recalculated B4 from 7 to 10 and E4 from 47 to 62. After reloading, B4 still used =SUM(B2:B3). Tested on a synthetic fixture in Chromium on macOS. See docs/capability.md at this version for the procedure and expected failure.",
-    "prior": "https://github.com/DaAppliedAI/dasheets/blob/972fa09132053161b83d6f42af0cbd28226e866e/lab/records.json",
-    "change": "First regular developer source release with new preview artwork and citation metadata. The browser example is unchanged.",
-    "published": "2026-12-25"
+    "prior": "https://github.com/DaAppliedAI/dasheets/blob/cbedfd993dbe3f50fd425ddc04d41c658789da8b/lab/records.json",
+    "change": "Link the verified Zenodo deposit for version 0.1.0. The tagged software and release files are unchanged.",
+    "published": "2026-12-25",
+    "doi": "10.5281/zenodo.25620109",
+    "archive": "https://zenodo.org/records/25620109",
+    "archived": "2026-12-25"
   }
 ]

@@ -6,7 +6,7 @@
 
 DaSheets is a spreadsheet editor with a calculation engine. The example lets you change an order quantity and follow the formulas that update the count and cost.
 
-[Source version 0.1.0](https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0) · [Capabilities](docs/capability.md) · [Lab records](lab/records.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[Source version 0.1.0](https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0) · [Version DOI · 10.5281/zenodo.25620109](https://doi.org/10.5281/zenodo.25620109) · [Capabilities](docs/capability.md) · [Lab records](lab/records.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 [Application checks](https://github.com/DaAppliedAI/dasheets/actions/workflows/app-check.yml) · [Lab preflight](https://github.com/DaAppliedAI/dasheets/actions/workflows/lab-check.yml) · [Checksums](https://github.com/DaAppliedAI/dasheets/releases/download/v0.1.0/SHA256SUMS) · [Posters](lab/media/)
 
