@@ -9,3 +9,9 @@ For a guide change, edit docs/content. Keep stable section anchors and page IDs.
 ## Review a patch
 
 Open a focused pull request against main. Include the task ID, environment, reproduction steps, before and after results and any changes to permissions or stored data. Run the tests in the README and the [Lab checks](lab/README.md). Reviewers check the task, a failure case, notices and backwards compatibility before merging. Use the [private reporting route](SECURITY.md) for vulnerabilities.
+
+## Automated checks
+
+Each push and pull request runs two checks. **Application checks** installs the locked dependencies with scripts disabled, runs the type checks and tests, builds the application and verifies its browser entry. **Lab preflight** checks the release files and source references. Run both sets locally before requesting review.
+
+A passing build covers the standalone app. Follow the [capability procedure](docs/capability.md) for the browser task and the failure case. Report the exact commit, platform and outcome. A change to a shared package also needs a check in each affected editor.

@@ -6,6 +6,8 @@ DaSheets is a spreadsheet editor with a calculation engine. The example lets you
 
 [Source version 0.1.0-dev.1](https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1) · [Capabilities](docs/capability.md) · [Lab records](lab/records.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
+[Application checks](https://github.com/DaAppliedAI/dasheets/actions/workflows/app-check.yml) · [Lab preflight](https://github.com/DaAppliedAI/dasheets/actions/workflows/lab-check.yml) · [Checksums](https://github.com/DaAppliedAI/dasheets/releases/download/v0.1.0-dev.1/SHA256SUMS) · [Posters](lab/media/)
+
 ## Build locally
 
 Use Node.js 24, npm and Python 3. The development build uses a desktop browser and its local storage. The sample needs no account, model key or paid service. Installation downloads dependencies from npm. After the build you can work offline.
