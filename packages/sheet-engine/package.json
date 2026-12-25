@@ -1,0 +1,23 @@
+{
+  "name": "@da-editor/sheet-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless DaSheets engine: workbook model, formulas, transactions with inverses and per-cell stale checks, outline/read for agents. No DOM.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@da-editor/contract": "*",
+    "zod": "4.6.5"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "license": "MIT"
+}

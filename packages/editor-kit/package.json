@@ -1,0 +1,27 @@
+{
+  "name": "@da-editor/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared editor chrome for DaDocs, DaSlides and DaSheets: top bar, ribbon, context panel, status bar, command search, composer, icon subset. Candidate for the platform UI kit.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/icons.tsx",
+    "./save": "./src/save.ts",
+    "./styles.css": "./src/kit.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10"
+  },
+  "license": "MIT"
+}

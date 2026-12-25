@@ -1,0 +1,17 @@
+[
+  {
+    "page": "dasheets.start.en",
+    "icon": "book-bookmark",
+    "label": "Follow a formula"
+  },
+  {
+    "page": "dasheets.storage.en",
+    "icon": "archive-check",
+    "label": "Saved changes"
+  },
+  {
+    "page": "dasheets.build.en",
+    "icon": "checklist",
+    "label": "Build and test"
+  }
+]

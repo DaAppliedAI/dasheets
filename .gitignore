@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.env*
+*.log
+.DS_Store
+.reader/
+.env
+.env.*
+*.key
+*.pem
+snapshots/
+*-review.json
+lab-preview.html

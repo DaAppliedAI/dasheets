@@ -1,0 +1,17 @@
+name: Lab preflight
+on: [push, pull_request]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: node --test lab/check.test.mjs
+      - run: node lab/check.mjs --example
+      - if: github.repository != 'DaAppliedAI/lab-release-template'
+        run: node lab/check.mjs

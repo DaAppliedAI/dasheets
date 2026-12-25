@@ -1,0 +1,24 @@
+{
+  "name": "@da-editor/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PROPOSAL for the platform-owned Da Apps documents section. Serializable; no React, host, Convex or native imports.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./conformance": "./src/conformance.ts",
+    "./context": "./src/context.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.5"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "license": "MIT"
+}

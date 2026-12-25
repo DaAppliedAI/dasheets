@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0-dev.1",
+  "format": "sha256 of sorted relative path + space + file sha256 + LF per package, raw file sha256 for browser-host",
+  "packages": {
+    "document-contract": "85af87f8f095e56198125a9943e69e1d9bb4977f67a162b25e09e604f84cb913",
+    "sheet-engine": "c7bcc8ebd695ece95d1137926f1d88ba3d74cc0523b3f63e58e1da23414e1833",
+    "sheet-surface": "4c17efc3fe61f2b3d555ae224244ef3d25fd71df3066bda246d9b183b3dd7e87",
+    "editor-kit": "f7bdb83137f49a24ff6a3150f9b774dec9d36ef4599da0b1f0545cf194c79a08",
+    "browser-host": "a0aadf568e64ccdffe55cbf3015e6908d2080fe1f2e5e40a50a5df6a2036cd3f"
+  }
+}

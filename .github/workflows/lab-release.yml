@@ -1,0 +1,31 @@
+name: Lab review
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  validate:
+    if: github.event.repository.private == false && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: node --test lab/check.test.mjs
+      - run: node lab/check.mjs --release "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
+  send:
+    needs: validate
+    permissions:
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the Lab to read the public records at this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=$(curl --fail --silent --show-error -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fdaappliedai.org%2Fapi%2Fcontribute" | jq -er .value)
+          echo "::add-mask::$proof"
+          curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $proof" https://daappliedai.org/api/contribute

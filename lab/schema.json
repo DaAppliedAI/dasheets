@@ -1,0 +1,2221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Da Lab submission",
+  "description": "Shape for editors. Run da-lab check for semantic and cross-record constraints.",
+  "$defs": {
+    "record": {
+      "oneOf": [
+        {
+          "type": "object",
+          "title": "Research programme",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "question",
+            "scope",
+            "steward"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "program"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "question": {
+              "title": "Enduring question",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "scope": {
+              "title": "Boundaries and exclusions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "steward": {
+              "title": "Steward and decision rights",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Field report",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "expected",
+            "observed",
+            "setting"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "report"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "expected": {
+              "title": "What you expected",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "observed": {
+              "title": "What happened",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "setting": {
+              "title": "Setting and relevant conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Research log",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "occurred",
+            "action",
+            "outcome",
+            "next"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "log"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "action": {
+              "title": "What you tried",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "outcome": {
+              "title": "What happened",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "next": {
+              "title": "Next check or decision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Investigation",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "question",
+            "alternatives",
+            "next"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "investigation"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "question": {
+              "title": "Question",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "alternatives": {
+              "title": "Explanations to distinguish",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "next": {
+              "title": "What would change your mind?",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Concept",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "definition",
+            "example",
+            "boundary",
+            "source"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "concept"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "definition": {
+              "title": "Definition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "example": {
+              "title": "An example",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "boundary": {
+              "title": "A counterexample or boundary",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "source": {
+              "title": "Origin or prior usage",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Study",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "question",
+            "method",
+            "measure",
+            "limits"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "study"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "question": {
+              "title": "Research question",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "method": {
+              "title": "Conditions and comparator",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "measure": {
+              "title": "Measure and denominator",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "limits": {
+              "title": "Limitations or uncertainty",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Capability",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "actor",
+            "input",
+            "output",
+            "check",
+            "limits"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "capability"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "actor": {
+              "title": "Who performs the task",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "input": {
+              "title": "Inputs and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "output": {
+              "title": "Observable outcome",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "check": {
+              "title": "Acceptance test",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "limits": {
+              "title": "When it fails",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Artifact",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "version",
+            "source",
+            "licence",
+            "capabilities",
+            "use",
+            "limits"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "artifact"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "version": {
+              "title": "Released version",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "source": {
+              "title": "Public source or release URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "licence": {
+              "title": "Licence or reuse terms",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "capabilities": {
+              "title": "Capability IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "use": {
+              "title": "How to use it",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "limits": {
+              "title": "Requirements and limitations",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Research preview",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "artifact",
+            "version",
+            "capabilities",
+            "audience",
+            "task",
+            "result",
+            "limits",
+            "source",
+            "wide",
+            "portrait",
+            "alt",
+            "rights"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "preview"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "artifact": {
+              "title": "Artifact ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "version": {
+              "title": "Demonstrated version",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "capabilities": {
+              "title": "Capability IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "audience": {
+              "title": "Who it helps",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "task": {
+              "title": "A task to try",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "result": {
+              "title": "Expected result",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "limits": {
+              "title": "What this cannot show",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "source": {
+              "title": "Exact public release URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "wide": {
+              "title": "Landscape poster URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "portrait": {
+              "title": "Portrait poster URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "alt": {
+              "title": "Accessible description of the visual",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "rights": {
+              "title": "Poster credit, source and permission",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "title": "Publication",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "id",
+            "title",
+            "summary",
+            "credit",
+            "revision",
+            "version",
+            "source",
+            "evidence",
+            "limits",
+            "review",
+            "licence"
+          ],
+          "properties": {
+            "schema": {
+              "const": "da-lab/1"
+            },
+            "kind": {
+              "const": "publication"
+            },
+            "id": {
+              "title": "Stable ID",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,62}$"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "summary": {
+              "title": "One-sentence description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "credit": {
+              "title": "Public credit or pseudonym",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "revision": {
+              "title": "Revision number",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            "version": {
+              "title": "Edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "source": {
+              "title": "Exact text or release URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "evidence": {
+              "title": "Evidence and conditions",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "limits": {
+              "title": "Limitations",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "review": {
+              "title": "Review status",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "licence": {
+              "title": "Access and reuse terms",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "programmes": {
+              "title": "Programme IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "links": {
+              "title": "Related record IDs",
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 0,
+              "maxItems": 25,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,62}$"
+              }
+            },
+            "occurred": {
+              "title": "Date of work",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "repository": {
+              "title": "GitHub repository URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "commit": {
+              "title": "Full Git commit",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "title": "Path in the repository",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "doi": {
+              "title": "DOI of this edition",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "published": {
+              "title": "Release date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "change": {
+              "title": "What changed and why",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "prior": {
+              "title": "Previous revision URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "anchor": {
+              "title": "Section or item to cite",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "permalink": {
+              "title": "Permanent link to this revision",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "archived": {
+              "title": "Archive deposit date",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "format": "date"
+            },
+            "archive": {
+              "title": "Archive record URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            },
+            "timestamp": {
+              "title": "Independent timestamp proof URL",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "pattern": "^https://",
+              "format": "uri"
+            }
+          },
+          "if": {
+            "properties": {
+              "revision": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prior",
+              "change"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/record"
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  ]
+}

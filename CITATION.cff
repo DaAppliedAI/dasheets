@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the source version and entry point used in your work."
+title: "DaSheets developer edition"
+type: software
+authors:
+  - given-names: "Aly"
+    family-names: "Dawlad"
+    affiliation: "Da Applied AI Lab"
+    website: "https://github.com/alydawlad"
+version: "0.1.0-dev.1"
+repository-code: "https://github.com/DaAppliedAI/dasheets"
+license: MIT
+url: "https://github.com/DaAppliedAI/dasheets/releases/tag/v0.1.0-dev.1"

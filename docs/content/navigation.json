@@ -1,0 +1,32 @@
+[
+  {
+    "collection": "dasheets",
+    "id": "start",
+    "lang": "en",
+    "label": "DaSheets",
+    "owner": "Da Applied AI Lab",
+    "tab": "DaSheets",
+    "group": "First steps",
+    "layout": "guide"
+  },
+  {
+    "collection": "dasheets",
+    "id": "storage",
+    "lang": "en",
+    "label": "DaSheets",
+    "owner": "Da Applied AI Lab",
+    "tab": "DaSheets",
+    "group": "First steps",
+    "layout": "guide"
+  },
+  {
+    "collection": "dasheets",
+    "id": "build",
+    "lang": "en",
+    "label": "DaSheets",
+    "owner": "Da Applied AI Lab",
+    "tab": "DaSheets",
+    "group": "Contribute",
+    "layout": "guide"
+  }
+]

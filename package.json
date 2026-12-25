@@ -1,0 +1,31 @@
+{
+  "name": "dasheets",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite apps/dasheets --host 127.0.0.1",
+    "test": "vitest run tests --maxWorkers=1 && node --test lab/check.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "preview": "vite preview --outDir dist --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.2",
+    "vitest": "4.1.11",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  }
+}
